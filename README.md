@@ -42,7 +42,7 @@ npm run lint
 npm run build && npm start
 ```
 
-`NEXT_PUBLIC_SITE_URL` drives `metadataBase`, canonical URLs, the sitemap and robots.txt.
+`NEXT_PUBLIC_SITE_URL` drives `metadataBase`, canonical URLs, the sitemap and robots.txt. It is read at build time, so set it in the hosting environment before `next build`. When it is unset, production builds fall back to `https://praszo.com` and `next dev` to `http://localhost:3000`.
 
 ## Design system
 

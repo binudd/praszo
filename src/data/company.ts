@@ -1,4 +1,28 @@
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+/** Public origin of the live site, used when NEXT_PUBLIC_SITE_URL is not set. */
+const productionSiteUrl = "https://praszo.com";
+
+/**
+ * Origin behind metadataBase, canonical URLs, Open Graph URLs, JSON-LD, the sitemap and robots.txt.
+ * NEXT_PUBLIC_SITE_URL wins when set (it is inlined at build time, so set it before `next build`).
+ * Without it, production builds use the live domain and `next dev` uses localhost, so a build
+ * never ships localhost links by accident.
+ */
+function resolveSiteUrl(): string {
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const fallback =
+    process.env.NODE_ENV === "production" ? productionSiteUrl : "http://localhost:3000";
+  const url = (fromEnv || fallback).replace(/\/+$/, "");
+
+  if (process.env.NODE_ENV === "production" && /\/\/(localhost|127\.0\.0\.1)(:|$)/.test(url)) {
+    console.warn(
+      `NEXT_PUBLIC_SITE_URL is ${url}; canonical links, the sitemap and robots.txt will point there.`,
+    );
+  }
+
+  return url;
+}
+
+export const siteUrl = resolveSiteUrl();
 
 export const company = {
   name: "Praszo",
